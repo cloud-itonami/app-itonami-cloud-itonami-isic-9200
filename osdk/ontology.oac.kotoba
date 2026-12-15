@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9200
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.wageringoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9200")
+  (:iri-base "https://itonami.cloud/ns/wagering-operations#")
+
+  (class :wagering-operations/WagerIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:wagering-operations/DomainGovernedArtifact])
+    (:primary-key :wagering-operations/entityId)
+    (:required [:wagering-operations/entityId :wagering-operations/patronId :wagering-operations/stakeAmount :wagering-operations/eventCode :wagering-operations/submittedAt :wagering-operations/isAccepted])
+    (:invariant "stakeAmount must be positive and eventCode must reference a valid market.")
+    (:meaning "Defines the structural contract for wager intake records including stake validation and event binding."))
+
+  (class :wagering-operations/GamingLicense
+    (:extends [:kotoba/Resource])
+    (:implements [:wagering-operations/DomainGovernedArtifact])
+    (:primary-key :wagering-operations/entityId)
+    (:required [:wagering-operations/entityId :wagering-operations/jurisdictionCode :wagering-operations/licenseNumber :wagering-operations/issuedAt :wagering-operations/expiresAt :wagering-operations/isActive])
+    (:invariant "isActive must be true and expiresAt must be after submittedAt for any accepted wager.")
+    (:meaning "Enforces that no wager is accepted without a currently active gaming license for the relevant jurisdiction."))
+
+  (class :wagering-operations/PatronComplianceScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:wagering-operations/DomainGovernedArtifact])
+    (:primary-key :wagering-operations/entityId)
+    (:required [:wagering-operations/entityId :wagering-operations/patronId :wagering-operations/screeningResult :wagering-operations/riskScore :wagering-operations/screenedAt :wagering-operations/isSelfExcluded])
+    (:invariant "screeningResult must be 'pass' and isSelfExcluded must be false before isAccepted can be true.")
+    (:meaning "Acts as a gate condition ensuring patron compliance screening completes before wager acceptance."))
+
+  (class :wagering-operations/PayoutSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:wagering-operations/DomainGovernedArtifact])
+    (:primary-key :wagering-operations/entityId)
+    (:required [:wagering-operations/entityId :wagering-operations/wagerIntakeId :wagering-operations/payoutAmount :wagering-operations/settledAt :wagering-operations/isReversed])
+    (:invariant "isReversed can only be set to true within 24 hours of settledAt.")
+    (:meaning "Governs the conditions under which a payout settlement may be reversed."))
+
+  (class :wagering-operations/WageringPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:wagering-operations/DomainGovernedArtifact])
+    (:primary-key :wagering-operations/entityId)
+    (:required [:wagering-operations/entityId :wagering-operations/phaseName :wagering-operations/sequenceOrder :wagering-operations/isActive :wagering-operations/startedAt])
+    (:invariant "sequenceOrder must be strictly increasing and no phase may be skipped.")
+    (:meaning "Ensures wagering phases are traversed in defined order without skipping."))
+
+  (class :wagering-operations/ResponsibleGamblingGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:wagering-operations/DomainGovernedArtifact])
+    (:primary-key :wagering-operations/entityId)
+    (:required [:wagering-operations/entityId :wagering-operations/policyName :wagering-operations/maxStakeLimit :wagering-operations/coolDownPeriodDays :wagering-operations/enforcedAt :wagering-operations/isEnabled])
+    (:invariant "isEnabled must be true on the governor before its governedPhases can transition.")
+    (:meaning "Binds responsible gambling governor policies to active wagering phases."))
+
+  (relation :wagering-operations/wagerIntakeToPatronScreening
+    (:from :wagering-operations/WagerIntake)
+    (:to :wagering-operations/PatronComplianceScreening)
+    (:foreign-key :wagering-operations/entityId))
+
+  (relation :wagering-operations/wagerIntakeToPayoutSettlement
+    (:from :wagering-operations/WagerIntake)
+    (:to :wagering-operations/PayoutSettlement)
+    (:foreign-key :wagering-operations/entityId))
+
+  (relation :wagering-operations/gamingLicenseToWagerIntake
+    (:from :wagering-operations/GamingLicense)
+    (:to :wagering-operations/WagerIntake)
+    (:foreign-key :wagering-operations/entityId))
+
+  (relation :wagering-operations/wageringPhaseToWagerIntake
+    (:from :wagering-operations/WageringPhase)
+    (:to :wagering-operations/WagerIntake)
+    (:foreign-key :wagering-operations/entityId))
+
+  (relation :wagering-operations/governorToWageringPhase
+    (:from :wagering-operations/ResponsibleGamblingGovernor)
+    (:to :wagering-operations/WageringPhase)
+    (:foreign-key :wagering-operations/entityId))
+
+  (action :wagering-operations/accept-wager
+    (:target :wagering-operations/WagerIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a wager intake as accepted after compliance screening passes and license is valid."))
+
+  (action :wagering-operations/settle-payout
+    (:target :wagering-operations/PayoutSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or finalizes a payout settlement record for a resolved wager."))
+
+  (action :wagering-operations/screen-patron
+    (:target :wagering-operations/PatronComplianceScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or completes a compliance screening check for a patron."))
+
+  (action :wagering-operations/activate-governor-policy
+    (:target :wagering-operations/ResponsibleGamblingGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or updates a responsible gambling governor policy."))
+
+  (action :wagering-operations/advance-wagering-phase
+    (:target :wagering-operations/WageringPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the wager lifecycle to the next defined phase."))
+
+)
