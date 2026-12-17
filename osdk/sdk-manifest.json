@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-920-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9200",
-  "ontologySha256": "cd8ca0cbb30653c193a3df6a74ff0ad3133e778873a6d82d067cfe1eb72e982f",
-  "ontologyMetadataSha256": "a862775aa2bf7582f9f33c54a38661affe51ddee200a410479864f41e5fb7a0e",
-  "sdkTreeSha256": "d238490930736797d4791c68d953c5a6123b58b134e8e50ea14095aa2d2c55dd",
-  "fileCount": 19,
+  "ontologySha256": "fd9b1dbed1c399cdad11c28f63d75aa49c3276737c83a40662c24c25f4268ba5",
+  "ontologyMetadataSha256": "56822815eb891d783b5a930611bc079b5cdfe06e889a531fca815f70409b67ff",
+  "sdkTreeSha256": "87ef13a35ffc76456ce436782752a557e8711132abe278396af9d277d86b40ac",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "9ea786d3c33d580a51bd05927022707ad1632b8b933a679a410ac26b76f2f3e5"
+      "sha256": "4638017ca5a17c251c3e90592818b25abd7aac79de6012c42fa1f4b6fca55117"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "81032659b176096b29d98dc6f649cefc3c520f0e038728100d7d7dbf4593ab9a"
+      "sha256": "55fb6584d3cc1553b2ba25639d38e6dd50b21ba91994036469e749733349ff55"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "bfcd70fcd323c653e83890e42a9c2efd39b988df8bae936cfff9d0fbe421b1b4"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/acceptWager.ts",
-      "sha256": "8aa51b352d02e1d3a16346e50fe147de78b718b55540a60a48b0cf23060642ae"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "9eb3909675cef1c11d6085307e42d46af3d9f5767ba4fef4e96f3674cad9a2f3"
     },
     {
-      "path": "sdk/ontology/actions/activateGovernorPolicy.ts",
-      "sha256": "04f4aedc25a551325df0e7240c90e71a5d234409ac9c0ed847bb65a1a5db07a0"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "2645c254cecc988b485ee975bbb5a6338fb431b513171f09200da236b375f11b"
     },
     {
-      "path": "sdk/ontology/actions/advanceWageringPhase.ts",
-      "sha256": "b2184a2386d909d7590108d33fc1ea279abca8b8b325e92b55f832d15038f406"
-    },
-    {
-      "path": "sdk/ontology/actions/screenPatron.ts",
-      "sha256": "1e0302b1e882263d4336cf722919e1fdf8b258949199b079e1c15e9b48fa22ef"
-    },
-    {
-      "path": "sdk/ontology/actions/settlePayout.ts",
-      "sha256": "fa72f38e2c0c0465401523ca2dd9c0b633970a8d48947355a4e83bb94efe3668"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "69cbd54aba6b2211eb2157c2a178486755aa8b2563094944e23f4da69bab2b5a"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d3b1cc83d8e5969ce7b55e12d97657318114cca8a8d3235b980dd9603bf35564"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "8cd5c09419ba874542f686a6854791b922b21057260661dcb3e7cbd21f1ae883"
+      "sha256": "08a6f5636aacba7f8f447ab4cd15a4dd359856c82db1ac8d482fe9b486535067"
     },
     {
-      "path": "sdk/ontology/objects/GamingLicense.ts",
-      "sha256": "a04c4bddc584e3a7a5a3a6e3e786db21cbb5b326d4ca09585730e28f96a758fb"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "71b116128ccc128b3d807a5cf028a8cfb88fa3607840bc7271b318147d8ba5b1"
     },
     {
-      "path": "sdk/ontology/objects/PatronComplianceScreening.ts",
-      "sha256": "0cd96a21caac8a11831c769c11e53660c4af6ff96621c756bf46e1a01b7f57c6"
+      "path": "sdk/ontology/objects/Isic9200ConceptNode.ts",
+      "sha256": "28d51fc95724d31943109b232b543deddf6153d76a9c6a2f1829f1c0b5ab4e40"
     },
     {
-      "path": "sdk/ontology/objects/PayoutSettlement.ts",
-      "sha256": "65f40c37ff5e513bb733d5a90fbff9cc41b93378c10b9e260a481f195bff6b70"
+      "path": "sdk/ontology/objects/Isic9200CrosswalkEdge.ts",
+      "sha256": "33a5fd2b150aa1ef44ffba5d9a9f52339312411544c786579ebce4b9fa2fdf1b"
     },
     {
-      "path": "sdk/ontology/objects/ResponsibleGamblingGovernor.ts",
-      "sha256": "200960d0057f0fa625c4a182344dabe1ff44d4757389bd27f7c6849bc24e4868"
+      "path": "sdk/ontology/objects/Isic9200Receipt.ts",
+      "sha256": "bf5217a656f22144d3845ab9625fca07510a82afa9f4ccecfb672c04ce2a2c79"
     },
     {
-      "path": "sdk/ontology/objects/WagerIntake.ts",
-      "sha256": "dea50545c2aad3d12b4e296856f4438153d7b094e4f9a68099301d4ebc421fe6"
+      "path": "sdk/ontology/objects/Isic9200SchemeEntry.ts",
+      "sha256": "441b58af9839bc39c80ca1c68502dd3126e4e69fe54f2e86449ba0b4970b62a3"
     },
     {
-      "path": "sdk/ontology/objects/WageringPhase.ts",
-      "sha256": "50e1cd49094213eb53d168e9b35561d6cb70035d00c48b7f454be9b7853a1143"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "3dc94ed5df1dbd3c6f3278e90e0476fe5f59b14fff38c9d9d1b9f118c66e663b"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -1,6 +1,6 @@
-export { GamingLicense } from './objects/GamingLicense.js';
-export { PatronComplianceScreening } from './objects/PatronComplianceScreening.js';
-export { PayoutSettlement } from './objects/PayoutSettlement.js';
-export { ResponsibleGamblingGovernor } from './objects/ResponsibleGamblingGovernor.js';
-export { WageringPhase } from './objects/WageringPhase.js';
-export { WagerIntake } from './objects/WagerIntake.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic9200ConceptNode } from './objects/Isic9200ConceptNode.js';
+export { Isic9200CrosswalkEdge } from './objects/Isic9200CrosswalkEdge.js';
+export { Isic9200Receipt } from './objects/Isic9200Receipt.js';
+export { Isic9200SchemeEntry } from './objects/Isic9200SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WagerIntake } from './WagerIntake.js';
+import type { Isic9200ConceptNode } from './Isic9200ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PatronComplianceScreening {
+export namespace Isic9200CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSelfExcluded'
-    | 'patronId'
-    | 'riskScore'
-    | 'screenedAt'
-    | 'screeningResult'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly wagerIntake: $SingleLinkAccessor<WagerIntake>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic9200ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace PatronComplianceScreening {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace PatronComplianceScreening {
     /**
      *   property status: active
      *
-     *   display name: 'IsSelfExcluded'
+     *   display name: 'MappingRelation'
      */
-    readonly isSelfExcluded: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatronId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly patronId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreenedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly screenedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningResult'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly screeningResult: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace PatronComplianceScreening {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PatronComplianceScreening, PatronComplianceScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9200CrosswalkEdge, Isic9200CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatronComplianceScreening.Props = keyof PatronComplianceScreening.Props,
-  > = $Osdk.Instance<PatronComplianceScreening, OPTIONS, K>;
+    K extends keyof Isic9200CrosswalkEdge.Props = keyof Isic9200CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic9200CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatronComplianceScreening.Props = keyof PatronComplianceScreening.Props,
+    K extends keyof Isic9200CrosswalkEdge.Props = keyof Isic9200CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PatronComplianceScreening extends $ObjectTypeDefinition {
+export interface Isic9200CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PatronComplianceScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9200CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PatronComplianceScreening.ObjectSet;
-    props: PatronComplianceScreening.Props;
-    linksType: PatronComplianceScreening.Links;
-    strictProps: PatronComplianceScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PatronComplianceScreening';
-    description: 'A compliance check performed on a patron before allowing wager participation.';
-    displayName: 'Patron Compliance Screening';
+    objectSet: Isic9200CrosswalkEdge.ObjectSet;
+    props: Isic9200CrosswalkEdge.Props;
+    linksType: Isic9200CrosswalkEdge.Links;
+    strictProps: Isic9200CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic9200CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-9200 concepts to external registries.';
+    displayName: 'ISIC-9200 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface PatronComplianceScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      wagerIntake: $ObjectMetadata.Link<WagerIntake, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic9200ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface PatronComplianceScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface PatronComplianceScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSelfExcluded'
+       *   display name: 'MappingRelation'
        */
-      isSelfExcluded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatronId'
+       *   display name: 'OntologyVerificationState'
        */
-      patronId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreenedAt'
+       *   display name: 'TargetConceptCode'
        */
-      screenedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningResult'
+       *   display name: 'TargetSchemeCode'
        */
-      screeningResult: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface PatronComplianceScreening extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PatronComplianceScreening';
+    rid: 'ri.Isic9200CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PatronComplianceScreening = {
+export const Isic9200CrosswalkEdge = {
   type: 'object',
-  apiName: 'PatronComplianceScreening',
+  apiName: 'Isic9200CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PatronComplianceScreening',
+    rid: 'ri.Isic9200CrosswalkEdge',
   },
-} satisfies PatronComplianceScreening & { internalDoNotUseMetadata: { rid: string } } as PatronComplianceScreening;
+} satisfies Isic9200CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic9200CrosswalkEdge;
